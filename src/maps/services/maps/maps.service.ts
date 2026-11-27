@@ -28,6 +28,13 @@ export class MapsService {
     return await this.mapModel.find({ eventId: { $in: eventIds } }).exec();
   }
 
+  async getManyByTeamName(teamName: string) {
+    const escapedTeamName = teamName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return await this.mapModel
+      .find({ team: new RegExp(`^${escapedTeamName}$`, 'i') })
+      .exec();
+  }
+
   async getManyWithPatchRange(patch: number, patchRange: number = 0.02) {
     const maxPatchBoundary = 11; // after x.11 it goes to x+1.0
     const minPatch: number = patch - patchRange;

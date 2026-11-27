@@ -27,4 +27,14 @@ describe('MapsService', () => {
   it('should be defined', () => {
     expect(service).toBeDefined();
   });
+
+  it('finds teams by exact name regardless of case', async () => {
+    const mapModel = service['mapModel'];
+
+    await service.getManyByTeamName('Team.*Name');
+
+    expect(mapModel.find).toHaveBeenCalledWith({
+      team: /^Team\.\*Name$/i,
+    });
+  });
 });
