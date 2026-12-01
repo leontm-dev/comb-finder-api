@@ -11,6 +11,7 @@ import { FinderModule } from './finder/finder.module.js';
 import { ResponseInterceptor } from './interceptors/response/response.interceptor.js';
 import { MapsModule } from './maps/maps.module.js';
 import { ProposalsModule } from './proposals/proposals.module.js';
+import { TeamsModule } from './teams/teams.module.js';
 
 @Module({
   imports: [
@@ -33,6 +34,7 @@ import { ProposalsModule } from './proposals/proposals.module.js';
         },
       ],
     }),
+    TeamsModule,
   ],
   controllers: [],
   providers: [
