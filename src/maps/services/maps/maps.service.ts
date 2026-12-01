@@ -28,10 +28,18 @@ export class MapsService {
     return await this.mapModel.find({ eventId: { $in: eventIds } }).exec();
   }
 
+  async getManyByVlrIds(vlrIds: string[]) {
+    return await this.mapModel
+      .find({ vlrId: { $in: vlrIds } })
+      .exec();
+  }
+
   async getManyByTeamName(teamName: string) {
     const escapedTeamName = teamName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     return await this.mapModel
-      .find({ team: new RegExp(`^${escapedTeamName}$`, 'i') })
+      .find({
+        team: new RegExp(`^${escapedTeamName}$`, 'i'),
+      })
       .exec();
   }
 
