@@ -36,8 +36,8 @@ importers:
         specifier: ^6.8.0
         version: 6.8.0(@nestjs/common@11.2.11(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.2.7)(reflect-metadata@0.2.2)
       '@scalar/nestjs-api-reference':
-        specifier: ^1.2.41
-        version: 1.2.41
+        specifier: ^1.2.47
+        version: 1.2.47
       bottleneck:
         specifier: ^2.19.5
         version: 2.19.5
@@ -1009,24 +1009,24 @@ packages:
     resolution: {integrity: sha512-SEeaJLb3qBNF/OaXnaR1NmmBbFYk1zC0ZH/52fATcRPLFg/p791YrcyFFy44Bo9sLaGuSuLp5Q6axbb/O+v/RA==}
     engines: {node: ^14.18.0 || >=16.0.0}
 
-  '@scalar/client-side-rendering@0.4.23':
-    resolution: {integrity: sha512-cSEQ20QEVtVeQ4qM3Iihv+vO1xgBDDop5hjT6O28xF3hAUz6bvwcj9aiemgLtS+5xe5hVYJp45obWWONyGuulA==}
+  '@scalar/client-side-rendering@0.4.29':
+    resolution: {integrity: sha512-qAwGjjYXdUrZ+pxI+7evZoW43T+ZhtC5+7kz9dzVOTqstXvLNTWGWbW9q+9AvF3OSrEBboPdrPkW/d4I21M+DQ==}
     engines: {node: '>=22'}
 
-  '@scalar/helpers@0.19.0':
-    resolution: {integrity: sha512-h2yJ2QD5Y41gKszVymILKVMCWfK2vpdsro3+rp8doqWWBN09kkWHmMXTJl9EyP/jgswxJhrnjECCAHqeAeSdvg==}
+  '@scalar/helpers@0.21.2':
+    resolution: {integrity: sha512-chB1k4RMUNfZZozfn8tQpgX//s1yKd5rTqBAwdeiAvbqU71mhf6mAGG4o7EFMdy/Fs1/X2yoNF/7Zbc2014UHw==}
     engines: {node: '>=22'}
 
-  '@scalar/nestjs-api-reference@1.2.41':
-    resolution: {integrity: sha512-BcRDwrhtRw2O6KZA94ydHKjmhGSXZFoPEB4BfAQH+9r3tuTN+Xf/H+mG+yx9VqczKJitHbys9czUV42vfyM8OQ==}
+  '@scalar/nestjs-api-reference@1.2.47':
+    resolution: {integrity: sha512-HkpkIRGX6hoTL+0mIjaJDxTJfOTKtEPOkFrZLGN+WMLNHFN1YgtfLz0nfsJEo+iwQfu0nod+mC65n4Z6LXpkAg==}
     engines: {node: '>=22'}
 
-  '@scalar/schemas@0.20.0':
-    resolution: {integrity: sha512-jINdvWCi6RGFXmBpGIu9ddfGfpTX9MxxzJirHtb3UxX4wEn+nTOJMTjHnTLIsqAC+J3VOHa3BZ9uCETEMF6uiA==}
+  '@scalar/schemas@0.23.0':
+    resolution: {integrity: sha512-sFu77YCAi7CcRcQWix2q1V2xDWfR8GWBi/Rgxbstru3Gm3niw7u6g4g06lpGtZqN3GEn40exBht0iAbFBAVdBQ==}
     engines: {node: '>=22'}
 
-  '@scalar/types@0.32.0':
-    resolution: {integrity: sha512-tLJjh8lR4CtZDBzm/9S8W1rwdqOLSAgodrOjF8USwEhMxkM/VeX2YZJHJhvkTPk+yKFqBJySPw5hYjFtuR237g==}
+  '@scalar/types@0.35.0':
+    resolution: {integrity: sha512-1GM06JR70vA+31veU5bClLE4zZJt5/amHg8WG4wsBWRN+rL6M4UKT+2ERlRGvglNBjUUIe6gojGsHhENq5xBDQ==}
     engines: {node: '>=22'}
 
   '@scalar/validation@0.6.9':
@@ -4764,28 +4764,28 @@ snapshots:
 
   '@pkgr/core@0.3.6': {}
 
-  '@scalar/client-side-rendering@0.4.23':
+  '@scalar/client-side-rendering@0.4.29':
     dependencies:
-      '@scalar/helpers': 0.19.0
-      '@scalar/schemas': 0.20.0
-      '@scalar/types': 0.32.0
+      '@scalar/helpers': 0.21.2
+      '@scalar/schemas': 0.23.0
+      '@scalar/types': 0.35.0
       '@scalar/validation': 0.6.9
 
-  '@scalar/helpers@0.19.0': {}
+  '@scalar/helpers@0.21.2': {}
 
-  '@scalar/nestjs-api-reference@1.2.41':
+  '@scalar/nestjs-api-reference@1.2.47':
     dependencies:
-      '@scalar/client-side-rendering': 0.4.23
+      '@scalar/client-side-rendering': 0.4.29
 
-  '@scalar/schemas@0.20.0':
+  '@scalar/schemas@0.23.0':
     dependencies:
-      '@scalar/helpers': 0.19.0
-      '@scalar/types': 0.32.0
+      '@scalar/helpers': 0.21.2
+      '@scalar/types': 0.35.0
       '@scalar/validation': 0.6.9
 
-  '@scalar/types@0.32.0':
+  '@scalar/types@0.35.0':
     dependencies:
-      '@scalar/helpers': 0.19.0
+      '@scalar/helpers': 0.21.2
       nanoid: 6.0.2
       type-fest: 5.10.0
       zod: 4.6.7
