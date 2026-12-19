@@ -12,31 +12,31 @@ importers:
         specifier: ^3.0.0
         version: 3.0.0
       '@nestjs/common':
-        specifier: ^12.0.0
+        specifier: ^12.7.3
         version: 12.7.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
       '@nestjs/config':
-        specifier: ^12.0.0
+        specifier: ^12.1.1
         version: 12.1.1(@nestjs/common@12.7.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(rxjs@7.8.2)
       '@nestjs/core':
-        specifier: ^12.0.0
+        specifier: ^12.7.3
         version: 12.7.3(@nestjs/common@12.7.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/platform-express@12.7.3)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/mongoose':
-        specifier: ^12.0.0
+        specifier: ^12.0.2
         version: 12.0.2(@nestjs/common@12.7.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.7.3)(mongoose@9.13.6)(rxjs@7.8.2)
       '@nestjs/platform-express':
-        specifier: ^12.0.0
+        specifier: ^12.7.3
         version: 12.7.3(@nestjs/common@12.7.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.7.3)(rxjs@7.8.2)(supports-color@8.1.1)
       '@nestjs/schedule':
-        specifier: ^12.0.0
+        specifier: ^12.0.4
         version: 12.0.4(@nestjs/common@12.7.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.7.3)
       '@nestjs/swagger':
-        specifier: ^12.0.0
+        specifier: ^12.1.3
         version: 12.1.3(@nestjs/common@12.7.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.7.3)(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(typescript@6.0.3)
       '@nestjs/throttler':
         specifier: ^6.8.0
         version: 6.8.0(@nestjs/common@12.7.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.7.3)(reflect-metadata@0.2.2)
       '@scalar/nestjs-api-reference':
-        specifier: ^1.2.47
+        specifier: ^1.2.51
         version: 1.2.51
       bottleneck:
         specifier: ^2.19.5
@@ -54,13 +54,13 @@ importers:
         specifier: ^18.0.10
         version: 18.0.10
       mongoose:
-        specifier: ^9.12.2
+        specifier: ^9.13.6
         version: 9.13.6
       reflect-metadata:
         specifier: ^0.2.2
         version: 0.2.2
       rxjs:
-        specifier: ^7.8.1
+        specifier: ^7.8.2
         version: 7.8.2
       vlr-client:
         specifier: ^1.0.4
@@ -79,25 +79,25 @@ importers:
         specifier: ^4.7.1
         version: 4.7.1(prettier@3.10.3)(supports-color@8.1.1)
       '@nestjs/cli':
-        specifier: ^12.0.0
+        specifier: ^12.0.15
         version: 12.0.15(@types/node@26.6.12)(prettier@3.10.3)(ts-loader@9.6.2(typescript@6.0.3)(webpack@5.114.0(uglify-js@3.19.3)))(webpack@5.114.0(uglify-js@3.19.3))
       '@nestjs/schematics':
-        specifier: ^12.0.0
+        specifier: ^12.0.17
         version: 12.0.17(chokidar@5.0.0)(prettier@3.10.3)(typescript@6.0.3)
       '@nestjs/testing':
-        specifier: ^12.0.0
+        specifier: ^12.7.3
         version: 12.7.3(@nestjs/common@12.7.3(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@12.7.3)(@nestjs/platform-express@12.7.3)
       '@types/compression':
         specifier: ^1.8.1
         version: 1.8.1
       '@types/express':
-        specifier: ^5.0.0
+        specifier: ^5.0.6
         version: 5.0.6
       '@types/jest':
         specifier: ^30.0.0
         version: 30.0.0
       '@types/node':
-        specifier: ^26.5.1
+        specifier: ^26.6.12
         version: 26.6.12
       '@types/supertest':
         specifier: ^7.2.1
@@ -106,7 +106,7 @@ importers:
         specifier: 10.11.0
         version: 10.11.0(supports-color@8.1.1)
       eslint-config-prettier:
-        specifier: ^10.1.8
+        specifier: ^10.2.0
         version: 10.2.0(eslint@10.11.0(supports-color@8.1.1))
       eslint-plugin-prettier:
         specifier: ^5.5.7
@@ -115,13 +115,13 @@ importers:
         specifier: ^4.4.1
         version: 4.4.1(@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(eslint@10.11.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.11.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.11.0(supports-color@8.1.1))
       globals:
-        specifier: ^17.14.0
+        specifier: ^17.15.0
         version: 17.15.0
       jest:
         specifier: 30.5.2
         version: 30.5.2(@types/node@26.6.12)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@26.6.12)(typescript@6.0.3))
       prettier:
-        specifier: ^3.10.2
+        specifier: ^3.10.3
         version: 3.10.3
       prettier-eslint:
         specifier: 17.1.2
