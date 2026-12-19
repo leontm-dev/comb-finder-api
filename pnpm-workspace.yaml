@@ -1,3 +1,7 @@
 allowBuilds:
   '@parcel/watcher': true
   '@scarf/scarf': true
+<<<<<<< HEAD
+=======
+  unrs-resolver: true
+>>>>>>> c71118aab5b2f70c6af8cdd446ddb53e860bc08d
