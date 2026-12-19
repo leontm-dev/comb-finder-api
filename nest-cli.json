@@ -6,7 +6,6 @@
   "language": "ts",
   "compilerOptions": {
     "deleteOutDir": true,
-    "webpack": false,
     "tsConfigPath": "./tsconfig.build.json",
     "plugins": [],
     "watchAssets": true
