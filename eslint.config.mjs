@@ -1,6 +1,6 @@
 import js from '@eslint/js';
 import * as parser from '@typescript-eslint/parser';
-import eslintPluginUnusedImports from 'eslint-plugin-unused-imports';
+import eslintPluginPrettier from 'eslint-plugin-prettier/recommended';
 import { defineConfig } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
@@ -21,16 +21,12 @@ export default defineConfig({
   extends: [
     js.configs.recommended,
     tseslint.configs.recommended,
+    eslintPluginPrettier,
   ],
-  plugins: {
-    'unused-imports': eslintPluginUnusedImports,
-  },
   rules: {
     '@typescript-eslint/interface-name-prefix': 'off',
-    '@typescript-eslint/explicit-function-return-type':
-      'off',
-    '@typescript-eslint/explicit-module-boundary-types':
-      'off',
+    '@typescript-eslint/explicit-function-return-type': 'off',
+    '@typescript-eslint/explicit-module-boundary-types': 'off',
     '@typescript-eslint/no-explicit-any': 'off',
     '@typescript-eslint/consistent-type-imports': [
       'error',
@@ -39,18 +35,7 @@ export default defineConfig({
         prefer: 'type-imports',
       },
     ],
-    '@typescript-eslint/no-import-type-side-effects':
-      'error',
-    'unused-imports/no-unused-vars': [
-      'warn',
-      {
-        vars: 'all',
-        varsIgnorePattern: '^_', // Ignoriert Variablen, die mit _ beginnen
-        args: 'after-used',
-        argsIgnorePattern: '^_',
-      },
-    ],
+    '@typescript-eslint/no-import-type-side-effects': 'error',
   },
-
   ignores: ['dist/'],
 });
