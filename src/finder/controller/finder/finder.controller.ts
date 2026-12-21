@@ -173,7 +173,7 @@ export class FinderController {
   })
   async findTrendingCombs(@Req() req: Request) {
     const { patch, patchRange } = req.query;
-    let modPatchRange = undefined;
+    let modPatchRange;
 
     if (typeof patchRange !== 'string') {
       modPatchRange = undefined;
@@ -183,7 +183,7 @@ export class FinderController {
       modPatchRange = parseFloat(patchRange);
     }
 
-    let modPatch = undefined;
+    let modPatch;
 
     if (typeof patch !== 'string') {
       modPatch = undefined;

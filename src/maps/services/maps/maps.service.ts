@@ -87,10 +87,13 @@ export class MapsService {
       switch (filters.patchBehavior) {
         case 'above':
           queryObj.patch = { $gte: filters.patch };
+          break;
         case 'below':
           queryObj.patch = { $lte: filters.patch };
+          break;
         case 'on':
           queryObj.patch = filters.patch;
+          break;
       }
     }
 
