@@ -1,4 +1,8 @@
-import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import {
+  Prop,
+  Schema,
+  SchemaFactory,
+} from '@nestjs/mongoose';
 import { HydratedDocument, type Types } from 'mongoose';
 
 export type VlrEventDocument = HydratedDocument<VlrEvent>;
@@ -21,11 +25,12 @@ export class VlrEvent {
   @Prop({ required: true, type: String })
   dates: string;
 
-  @Prop({ default: null })
+  @Prop({ default: null, type: String })
   patch: string | null;
 
   @Prop({ type: String, default: null })
   icon: string | null;
 }
 
-export const VlrEventSchema = SchemaFactory.createForClass(VlrEvent);
+export const VlrEventSchema =
+  SchemaFactory.createForClass(VlrEvent);

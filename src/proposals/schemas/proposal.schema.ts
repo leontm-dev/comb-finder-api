@@ -32,7 +32,7 @@ export class EventProposal {
   @Prop({ required: true, type: String })
   dates: string;
 
-  @Prop({ default: null })
+  @Prop({ default: null, type: String })
   patch: string | null;
 
   @Prop({ type: String, default: null })
