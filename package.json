@@ -23,7 +23,6 @@
     "node": ">=22.0.0"
   },
   "dependencies": {
-    "@golevelup/ts-jest": "^3.0.0",
     "@nestjs/common": "^12.7.3",
     "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^12.7.3",
@@ -48,13 +47,13 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
     "@eslint/js": "^10.0.1",
+    "@golevelup/ts-vitest": "^4.0.2",
     "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
     "@nestjs/cli": "^12.0.15",
     "@nestjs/schematics": "^12.0.17",
     "@nestjs/testing": "^12.7.3",
     "@types/compression": "^1.8.1",
     "@types/express": "^5.0.6",
-    "@types/jest": "^30.0.0",
     "@types/node": "^26.6.12",
     "@types/supertest": "^7.2.1",
     "eslint": "10.11.0",
@@ -62,7 +61,6 @@
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-unused-imports": "^4.4.1",
     "globals": "^17.15.0",
-    "jest": "30.5.2",
     "prettier": "^3.10.3",
     "prettier-eslint": "17.1.2",
     "source-map-support": "^0.5.21",
@@ -72,7 +70,8 @@
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "8.74.0"
+    "typescript-eslint": "8.74.0",
+    "vitest": "^5.1.2"
   },
   "jest": {
     "moduleFileExtensions": [
