@@ -1,13 +1,14 @@
-import typescriptEslintPlugin from '@typescript-eslint/eslint-plugin';
-import typescriptParser from '@typescript-eslint/parser';
+import js from '@eslint/js';
+import * as parser from '@typescript-eslint/parser';
 import eslintPluginUnusedImports from 'eslint-plugin-unused-imports';
 import { defineConfig } from 'eslint/config';
 import globals from 'globals';
+import tseslint from 'typescript-eslint';
 
 export default defineConfig({
   files: ['**/*.ts', '**/*.tsx'],
   languageOptions: {
-    parser: typescriptParser,
+    parser: parser,
     parserOptions: {
       project: './tsconfig.json',
       sourceType: 'module',
@@ -17,20 +18,29 @@ export default defineConfig({
       ...globals.jest,
     },
   },
+  extends: [
+    js.configs.recommended,
+    tseslint.configs.recommended,
+  ],
   plugins: {
-    '@typescript-eslint': typescriptEslintPlugin,
     'unused-imports': eslintPluginUnusedImports,
   },
   rules: {
     '@typescript-eslint/interface-name-prefix': 'off',
-    '@typescript-eslint/explicit-function-return-type': 'off',
-    '@typescript-eslint/explicit-module-boundary-types': 'off',
+    '@typescript-eslint/explicit-function-return-type':
+      'off',
+    '@typescript-eslint/explicit-module-boundary-types':
+      'off',
     '@typescript-eslint/no-explicit-any': 'off',
     '@typescript-eslint/consistent-type-imports': [
       'error',
-      { fixStyle: 'inline-type-imports', prefer: 'type-imports' },
+      {
+        fixStyle: 'inline-type-imports',
+        prefer: 'type-imports',
+      },
     ],
-    '@typescript-eslint/no-import-type-side-effects': 'error',
+    '@typescript-eslint/no-import-type-side-effects':
+      'error',
     'unused-imports/no-unused-vars': [
       'warn',
       {
