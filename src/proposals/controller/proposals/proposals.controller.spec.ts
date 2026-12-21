@@ -7,14 +7,11 @@ describe('ProposalsController', () => {
   let controller: ProposalsController;
 
   beforeEach(async () => {
-    const module: TestingModule =
-      await Test.createTestingModule({
-        controllers: [ProposalsController],
-      }).compile();
+    const module: TestingModule = await Test.createTestingModule({
+      controllers: [ProposalsController],
+    }).compile();
 
-    controller = module.get<ProposalsController>(
-      ProposalsController,
-    );
+    controller = module.get<ProposalsController>(ProposalsController);
   });
 
   it('should be defined', () => {

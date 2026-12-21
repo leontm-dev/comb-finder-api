@@ -12,24 +12,21 @@ describe('ProposalsService', () => {
   let service: ProposalsService;
 
   beforeEach(async () => {
-    const module: TestingModule =
-      await Test.createTestingModule({
-        providers: [
-          ProposalsService,
-          {
-            provide: EventsService,
-            useValue: createMock<EventsService>(),
-          },
-          {
-            provide: getModelToken(EventProposal.name),
-            useValue: createMock<Model<EventProposal>>(),
-          },
-        ],
-      }).compile();
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        ProposalsService,
+        {
+          provide: EventsService,
+          useValue: createMock<EventsService>(),
+        },
+        {
+          provide: getModelToken(EventProposal.name),
+          useValue: createMock<Model<EventProposal>>(),
+        },
+      ],
+    }).compile();
 
-    service = module.get<ProposalsService>(
-      ProposalsService,
-    );
+    service = module.get<ProposalsService>(ProposalsService);
   });
 
   it('should be defined', () => {

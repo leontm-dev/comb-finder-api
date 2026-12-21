@@ -10,20 +10,19 @@ describe('UpdaterService', () => {
   let service: UpdaterService;
 
   beforeEach(async () => {
-    const module: TestingModule =
-      await Test.createTestingModule({
-        providers: [
-          UpdaterService,
-          {
-            provide: EventsService,
-            useValue: createMock<EventsService>(),
-          },
-          {
-            provide: MapsService,
-            useValue: createMock<MapsService>(),
-          },
-        ],
-      }).compile();
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        UpdaterService,
+        {
+          provide: EventsService,
+          useValue: createMock<EventsService>(),
+        },
+        {
+          provide: MapsService,
+          useValue: createMock<MapsService>(),
+        },
+      ],
+    }).compile();
 
     service = module.get<UpdaterService>(UpdaterService);
   });

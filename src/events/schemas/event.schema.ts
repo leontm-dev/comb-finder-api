@@ -1,8 +1,4 @@
-import {
-  Prop,
-  Schema,
-  SchemaFactory,
-} from '@nestjs/mongoose';
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import type { HydratedDocument, Types } from 'mongoose';
 
 export type VlrEventDocument = HydratedDocument<VlrEvent>;
@@ -32,5 +28,4 @@ export class VlrEvent {
   icon: string | null;
 }
 
-export const VlrEventSchema =
-  SchemaFactory.createForClass(VlrEvent);
+export const VlrEventSchema = SchemaFactory.createForClass(VlrEvent);

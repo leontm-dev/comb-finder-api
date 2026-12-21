@@ -1,9 +1,4 @@
-import {
-  BadRequestException,
-  Controller,
-  Get,
-  Req,
-} from '@nestjs/common';
+import { BadRequestException, Controller, Get, Req } from '@nestjs/common';
 import {
   ApiOkResponse,
   ApiOperation,
@@ -22,9 +17,7 @@ import type { Request } from 'express';
 @ApiSecurity('basic-rate-limits')
 @Controller('finder')
 export class FinderController {
-  constructor(
-    private readonly finderService: FinderService,
-  ) {}
+  constructor(private readonly finderService: FinderService) {}
 
   @Get('')
   @ApiOperation({
@@ -58,8 +51,7 @@ export class FinderController {
   })
   @ApiQuery({
     name: 'winningState',
-    description:
-      'Define a specific outcome that the result should have',
+    description: 'Define a specific outcome that the result should have',
     required: false,
     enum: ['won', 'lost'],
     example: 'won',
@@ -107,9 +99,7 @@ export class FinderController {
       );
 
     return await this.finderService.findComb(
-      typeof eventIds !== 'string'
-        ? []
-        : eventIds.split(','),
+      typeof eventIds !== 'string' ? [] : eventIds.split(','),
       agents.split(','),
       map,
       winningState
@@ -192,9 +182,6 @@ export class FinderController {
     } else {
       modPatch = parseFloat(patch);
     }
-    return await this.finderService.getTrendingMaps(
-      modPatch,
-      modPatchRange,
-    );
+    return await this.finderService.getTrendingMaps(modPatch, modPatchRange);
   }
 }

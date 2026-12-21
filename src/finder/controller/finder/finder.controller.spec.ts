@@ -9,20 +9,17 @@ describe('FinderController', () => {
   let controller: FinderController;
 
   beforeEach(async () => {
-    const module: TestingModule =
-      await Test.createTestingModule({
-        controllers: [FinderController],
-        providers: [
-          {
-            provide: FinderService,
-            useValue: createMock<FinderService>(),
-          },
-        ],
-      }).compile();
+    const module: TestingModule = await Test.createTestingModule({
+      controllers: [FinderController],
+      providers: [
+        {
+          provide: FinderService,
+          useValue: createMock<FinderService>(),
+        },
+      ],
+    }).compile();
 
-    controller = module.get<FinderController>(
-      FinderController,
-    );
+    controller = module.get<FinderController>(FinderController);
   });
 
   it('should be defined', () => {

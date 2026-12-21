@@ -29,10 +29,7 @@ export class EventsService {
       .exec();
   }
 
-  async getAllWithPagination(
-    skip: number = 0,
-    limit?: number,
-  ) {
+  async getAllWithPagination(skip: number = 0, limit?: number) {
     const query = this.model.find().skip(skip);
     if (limit) {
       query.limit(limit);
@@ -54,17 +51,13 @@ export class EventsService {
   }
 
   async getOneByVlrId(vlrId: string) {
-    const event = await this.model
-      .findOne({ vlrId })
-      .exec();
+    const event = await this.model.findOne({ vlrId }).exec();
     if (!event) return null;
 
     return event;
   }
 
   async getManyByVlrIds(vlrIds: string[]) {
-    return await this.model
-      .find({ vlrId: { $in: vlrIds } })
-      .exec();
+    return await this.model.find({ vlrId: { $in: vlrIds } }).exec();
   }
 }

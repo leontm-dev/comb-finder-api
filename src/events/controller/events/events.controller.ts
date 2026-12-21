@@ -5,9 +5,7 @@ import { EventsService } from '#src/events/services/events/events.service.js';
 @ApiExcludeController()
 @Controller('events')
 export class EventsController {
-  constructor(
-    private readonly eventsService: EventsService,
-  ) {}
+  constructor(private readonly eventsService: EventsService) {}
 
   @Get('')
   async getEvents() {

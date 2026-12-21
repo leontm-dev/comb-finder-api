@@ -9,16 +9,15 @@ describe('UpdaterService', () => {
   let service: UpdaterService;
 
   beforeEach(async () => {
-    const module: TestingModule =
-      await Test.createTestingModule({
-        providers: [
-          UpdaterService,
-          {
-            provide: EventsService,
-            useValue: createMock<EventsService>(),
-          },
-        ],
-      }).compile();
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        UpdaterService,
+        {
+          provide: EventsService,
+          useValue: createMock<EventsService>(),
+        },
+      ],
+    }).compile();
 
     service = module.get<UpdaterService>(UpdaterService);
   });

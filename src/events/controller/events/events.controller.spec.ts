@@ -9,20 +9,17 @@ describe('EventsController', () => {
   let controller: EventsController;
 
   beforeEach(async () => {
-    const module: TestingModule =
-      await Test.createTestingModule({
-        controllers: [EventsController],
-        providers: [
-          {
-            provide: EventsService,
-            useValue: createMock<EventsService>(),
-          },
-        ],
-      }).compile();
+    const module: TestingModule = await Test.createTestingModule({
+      controllers: [EventsController],
+      providers: [
+        {
+          provide: EventsService,
+          useValue: createMock<EventsService>(),
+        },
+      ],
+    }).compile();
 
-    controller = module.get<EventsController>(
-      EventsController,
-    );
+    controller = module.get<EventsController>(EventsController);
   });
 
   it('should be defined', () => {

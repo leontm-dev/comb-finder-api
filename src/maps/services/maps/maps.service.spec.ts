@@ -11,16 +11,15 @@ describe('MapsService', () => {
   let service: MapsService;
 
   beforeEach(async () => {
-    const module: TestingModule =
-      await Test.createTestingModule({
-        providers: [
-          MapsService,
-          {
-            provide: getModelToken(VlrMap.name),
-            useValue: createMock<Model<VlrMap>>(),
-          },
-        ],
-      }).compile();
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        MapsService,
+        {
+          provide: getModelToken(VlrMap.name),
+          useValue: createMock<Model<VlrMap>>(),
+        },
+      ],
+    }).compile();
 
     service = module.get<MapsService>(MapsService);
   });

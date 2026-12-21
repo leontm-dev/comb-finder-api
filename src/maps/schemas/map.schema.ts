@@ -1,8 +1,4 @@
-import {
-  Prop,
-  Schema,
-  SchemaFactory,
-} from '@nestjs/mongoose';
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import type { TMaps } from '#src/types/maps.types.js';
 import type { HydratedDocument, Types } from 'mongoose';
 
@@ -53,5 +49,4 @@ export class VlrMap {
   eventId: string;
 }
 
-export const VlrMapSchema =
-  SchemaFactory.createForClass(VlrMap);
+export const VlrMapSchema = SchemaFactory.createForClass(VlrMap);

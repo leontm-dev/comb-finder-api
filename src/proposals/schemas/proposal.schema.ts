@@ -1,12 +1,7 @@
-import {
-  Prop,
-  Schema,
-  SchemaFactory,
-} from '@nestjs/mongoose';
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import type { HydratedDocument, Types } from 'mongoose';
 
-export type EventProposalDocument =
-  HydratedDocument<EventProposal>;
+export type EventProposalDocument = HydratedDocument<EventProposal>;
 
 @Schema({ collection: 'proposals', timestamps: true })
 export class EventProposal {
@@ -39,5 +34,4 @@ export class EventProposal {
   icon: string | null;
 }
 
-export const EventProposalSchema =
-  SchemaFactory.createForClass(EventProposal);
+export const EventProposalSchema = SchemaFactory.createForClass(EventProposal);

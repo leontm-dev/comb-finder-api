@@ -1,7 +1,7 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
 import { VlrMap } from '#src/maps/schemas/map.schema.js';
 import type { TMaps } from '#src/types/maps.types.js';
+import { Injectable } from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
 import type { _QueryFilter, Model, Types } from 'mongoose';
 
 type Filters = {
@@ -25,23 +25,15 @@ export class MapsService {
   }
 
   async getManyByEventIds(eventIds: string[]) {
-    return await this.mapModel
-      .find({ eventId: { $in: eventIds } })
-      .exec();
+    return await this.mapModel.find({ eventId: { $in: eventIds } }).exec();
   }
 
-  async getManyWithPatchRange(
-    patch: number,
-    patchRange: number = 0.02,
-  ) {
+  async getManyWithPatchRange(patch: number, patchRange: number = 0.02) {
     const maxPatchBoundary = 11; // after x.11 it goes to x+1.0
     const minPatch: number = patch - patchRange;
     let maxPatch: number = patch + patchRange;
 
-    if (
-      maxPatch - Math.floor(maxPatch) >
-      maxPatchBoundary / 100
-    ) {
+    if (maxPatch - Math.floor(maxPatch) > maxPatchBoundary / 100) {
       maxPatch = maxPatch - maxPatchBoundary / 100 + 1;
     }
     return await this.mapModel.find({
@@ -75,13 +67,10 @@ export class MapsService {
       patch: number;
       eventId: string;
     }> = {};
-    if (filters.winningState)
-      queryObj.won = filters.winningState === 'won';
+    if (filters.winningState) queryObj.won = filters.winningState === 'won';
 
     if (filters.hasVod)
-      queryObj.vodUrl = filters.hasVod
-        ? { $not: { $eq: null } }
-        : null;
+      queryObj.vodUrl = filters.hasVod ? { $not: { $eq: null } } : null;
 
     if (filters.patch && filters.patchBehavior) {
       switch (filters.patchBehavior) {
@@ -105,18 +94,13 @@ export class MapsService {
       queryObj.agents = {
         $all: filters.agents.map(
           (agent) =>
-            new RegExp(
-              `^${decodeURIComponent(agent.toLowerCase())}$`,
-              'i',
-            ),
+            new RegExp(`^${decodeURIComponent(agent.toLowerCase())}$`, 'i'),
         ),
       };
     }
 
     if (filters.map) {
-      queryObj.name = filters.map
-        .toString()
-        .toLowerCase() as TMaps;
+      queryObj.name = filters.map.toString().toLowerCase() as TMaps;
     }
 
     return await this.mapModel.find(queryObj).exec();
@@ -134,10 +118,7 @@ export class MapsService {
       customId: { $in: customIds },
     });
     const newMaps = maps.filter(
-      (map) =>
-        !checkedMaps.find(
-          (cm) => cm.customId === map.customId,
-        ),
+      (map) => !checkedMaps.find((cm) => cm.customId === map.customId),
     );
     if (newMaps.length === 0) return [];
     return await this.mapModel.insertMany(newMaps, {

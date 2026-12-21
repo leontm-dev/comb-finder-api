@@ -211,13 +211,9 @@ export class FinderService {
       },
       event: {
         iconUrl:
-          events.find(
-            (event) => event.vlrId === map.eventId,
-          )?.icon || null,
+          events.find((event) => event.vlrId === map.eventId)?.icon || null,
         title:
-          events.find(
-            (event) => event.vlrId === map.eventId,
-          )?.title || null,
+          events.find((event) => event.vlrId === map.eventId)?.title || null,
       },
       map: map.name,
       vod: map.vodUrl,
@@ -238,37 +234,30 @@ export class FinderService {
   }> {
     if (!patch) {
       const version = (
-        await fetch(
-          'https://valorant-api.com/v1/version',
-        ).then((res) => res.json())
+        await fetch('https://valorant-api.com/v1/version').then((res) =>
+          res.json(),
+        )
       ).data.version as string;
 
-      patch = parseFloat(
-        `${version.split('.')[0]}.${version.split('.')[1]}`,
-      );
+      patch = parseFloat(`${version.split('.')[0]}.${version.split('.')[1]}`);
     }
 
-    const maps =
-      await this.mapsService.getManyWithPatchRange(
-        patch,
-        patchRange,
-      );
+    const maps = await this.mapsService.getManyWithPatchRange(
+      patch,
+      patchRange,
+    );
     const events = await this.eventsService.getManyByVlrIds(
       Array.from(new Set(maps.map((map) => map.eventId))),
     );
 
     const result: TrendingResult = {};
     events.map((event) => {
-      const eventMaps = maps.filter(
-        (map) => map.eventId === event.vlrId,
-      );
+      const eventMaps = maps.filter((map) => map.eventId === event.vlrId);
 
       const eventResult: TrendingEvent = {};
 
       const individualMaps = Array.from(
-        new Set(
-          eventMaps.map((map) => map.name.toLowerCase()),
-        ),
+        new Set(eventMaps.map((map) => map.name.toLowerCase())),
       );
       individualMaps.map((map) => {
         const identicalMaps = eventMaps.filter(
@@ -297,27 +286,20 @@ export class FinderService {
                 .join(',') === comb,
           );
 
-          const teamCounts: Record<
-            string,
-            { count: number; logo: string }
-          > = {};
+          const teamCounts: Record<string, { count: number; logo: string }> =
+            {};
 
           gamesWithSameComb.map((game) => {
             teamCounts[game.team] = {
-              count:
-                (teamCounts[game.team]?.count || 0) + 1,
+              count: (teamCounts[game.team]?.count || 0) + 1,
               logo: game.teamLogoUrl,
             };
           });
 
           mapResult[comb] = {
             mapsCount: gamesWithSameComb.length,
-            winsCount: gamesWithSameComb.filter(
-              (game) => game.won,
-            ).length,
-            lossesCount: gamesWithSameComb.filter(
-              (game) => !game.won,
-            ).length,
+            winsCount: gamesWithSameComb.filter((game) => game.won).length,
+            lossesCount: gamesWithSameComb.filter((game) => !game.won).length,
             patches: Array.from(
               new Set(
                 gamesWithSameComb
@@ -325,13 +307,11 @@ export class FinderService {
                   .map((game) => game.patch) as number[],
               ),
             ),
-            teams: Object.entries(teamCounts).map(
-              (teamCount) => ({
-                name: teamCount[0],
-                icon: teamCount[1].logo,
-                playedCombCount: teamCount[1].count,
-              }),
-            ),
+            teams: Object.entries(teamCounts).map((teamCount) => ({
+              name: teamCount[0],
+              icon: teamCount[1].logo,
+              playedCombCount: teamCount[1].count,
+            })),
           };
         });
 

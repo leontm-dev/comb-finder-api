@@ -3,10 +3,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 
 import { EventsController } from './controller/events/events.controller.js';
 import { UpdaterController } from './controller/updater/updater.controller.js';
-import {
-  VlrEvent,
-  VlrEventSchema,
-} from './schemas/event.schema.js';
+import { VlrEvent, VlrEventSchema } from './schemas/event.schema.js';
 import { EventsService } from './services/events/events.service.js';
 import { UpdaterService } from './services/updater/updater.service.js';
 

@@ -14,12 +14,8 @@ type VlrEventSegment = {
 
 @Injectable()
 export class UpdaterService {
-  private readonly logger = new Logger(
-    'EventsUpdaterService',
-  );
-  constructor(
-    private readonly eventsService: EventsService,
-  ) {}
+  private readonly logger = new Logger('EventsUpdaterService');
+  constructor(private readonly eventsService: EventsService) {}
 
   async updateLastEvents() {
     this.logger.log('updateLastEvents job started!');
@@ -28,40 +24,29 @@ export class UpdaterService {
       {
         method: 'GET',
         headers: {
-          'user-agent':
-            'comp-finder api by leontm (github: leontm-dev)',
+          'user-agent': 'comp-finder api by leontm (github: leontm-dev)',
         },
       },
     ).catch((err) => {
       this.logger.error('First fetch failed!', err);
       throw err;
     });
-    this.logger.log(
-      events.ok ? 'Response ok' : 'Response not ok',
-    );
+    this.logger.log(events.ok ? 'Response ok' : 'Response not ok');
 
     const eventsData = (await events.json()) as {
       status: string;
       data: VlrEventSegment[];
     };
 
-    this.logger.log(
-      `EventsData length: ${eventsData.data.length}`,
-    );
+    this.logger.log(`EventsData length: ${eventsData.data.length}`);
 
-    const alreadySavedEvents =
-      await this.eventsService.getManyByVlrIds(
-        eventsData.data.map((e) => e.id),
-      );
-    this.logger.log(
-      `AlreadySavedEvents length: ${alreadySavedEvents.length}`,
+    const alreadySavedEvents = await this.eventsService.getManyByVlrIds(
+      eventsData.data.map((e) => e.id),
     );
+    this.logger.log(`AlreadySavedEvents length: ${alreadySavedEvents.length}`);
     const createEvents: VlrEventSegment[] = [];
     eventsData.data.map((event) => {
-      if (
-        alreadySavedEvents.find((e) => e.vlrId === event.id)
-      )
-        return;
+      if (alreadySavedEvents.find((e) => e.vlrId === event.id)) return;
 
       createEvents.push(event);
     });

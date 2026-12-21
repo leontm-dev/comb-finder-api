@@ -11,16 +11,15 @@ describe('EventsService', () => {
   let service: EventsService;
 
   beforeEach(async () => {
-    const module: TestingModule =
-      await Test.createTestingModule({
-        providers: [
-          EventsService,
-          {
-            provide: getModelToken(VlrEvent.name),
-            useValue: createMock<Model<VlrEvent>>(),
-          },
-        ],
-      }).compile();
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        EventsService,
+        {
+          provide: getModelToken(VlrEvent.name),
+          useValue: createMock<Model<VlrEvent>>(),
+        },
+      ],
+    }).compile();
 
     service = module.get<EventsService>(EventsService);
   });
