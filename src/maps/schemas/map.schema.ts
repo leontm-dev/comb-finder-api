@@ -3,7 +3,7 @@ import {
   Schema,
   SchemaFactory,
 } from '@nestjs/mongoose';
-import { type TMaps } from '#src/types/maps.types.js';
+import type { TMaps } from '#src/types/maps.types.js';
 import type { HydratedDocument, Types } from 'mongoose';
 
 export type VlrMapDocument = HydratedDocument<VlrMap>;
