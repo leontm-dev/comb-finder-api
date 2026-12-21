@@ -3,29 +3,29 @@
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "resolvePackageJsonExports": true,
-    "esModuleInterop": true,
     "isolatedModules": true,
     "declaration": true,
     "removeComments": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
-    "allowSyntheticDefaultImports": true,
     "target": "ES2023",
     "sourceMap": true,
     "outDir": "./dist",
     "paths": {
-      "src/*": [
+      "#src/*": [
         "./src/*"
       ]
     },
-    "rootDir": ".",
+    "verbatimModuleSyntax": true,
+    "rootDir": "./",
     "incremental": true,
     "forceConsistentCasingInFileNames": true,
     "strictPropertyInitialization": false,
     "skipLibCheck": true,
+    "strict": true,
     "types": [
       "node",
-      "jest"
+      "vitest/globals"
     ]
   }
 }

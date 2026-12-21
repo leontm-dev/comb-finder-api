@@ -1,6 +1,6 @@
 import { Controller, Patch } from '@nestjs/common';
 import { ApiExcludeController } from '@nestjs/swagger';
-import { UpdaterService } from 'src/maps/services/updater/updater.service';
+import { UpdaterService } from '#src/maps/services/updater/updater.service.js';
 
 @ApiExcludeController()
 @Controller('maps/updater')

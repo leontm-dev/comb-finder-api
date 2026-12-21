@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { ApiProperty } from '@nestjs/swagger';
-import { EventsService } from 'src/events/services/events/events.service';
-import { MapsService } from 'src/maps/services/maps/maps.service';
+import { EventsService } from '#src/events/services/events/events.service.js';
+import { MapsService } from '#src/maps/services/maps/maps.service.js';
 
 export type CombResult = {
   agents: string[];

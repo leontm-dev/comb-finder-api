@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
+import { VlrEvent } from '#src/events/schemas/event.schema.js';
 import type { Model, Types } from 'mongoose';
-import { VlrEvent } from 'src/events/schemas/event.schema';
 
 @Injectable()
 export class EventsService {

@@ -1,11 +1,11 @@
 import { writeFile } from 'node:fs';
 import { Injectable, Logger } from '@nestjs/common';
+import { EventsService } from '#src/events/services/events/events.service.js';
+import type { VlrMap } from '#src/maps/schemas/map.schema.js';
+import type { TMaps } from '#src/types/maps.types.js';
 import Bottleneck from 'bottleneck';
-import { EventsService } from 'src/events/services/events/events.service';
-import type { VlrMap } from 'src/maps/schemas/map.schema';
-import type { TMaps } from 'src/types/maps.types';
 
-import { MapsService } from '../maps/maps.service';
+import { MapsService } from '../maps/maps.service.js';
 
 type EventMapsResponse = {
   status: string;

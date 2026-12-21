@@ -3,7 +3,10 @@ import {
   Schema,
   SchemaFactory,
 } from '@nestjs/mongoose';
-import { HydratedDocument, type Types } from 'mongoose';
+import {
+  type HydratedDocument,
+  type Types,
+} from 'mongoose';
 
 export type EventProposalDocument =
   HydratedDocument<EventProposal>;

@@ -1,11 +1,11 @@
 import {
-  CallHandler,
-  ExecutionContext,
   Injectable,
-  NestInterceptor,
+  type CallHandler,
+  type ExecutionContext,
+  type NestInterceptor,
 } from '@nestjs/common';
+import { ApiResponse } from '#src/types/response.class.js';
 import { map, Observable } from 'rxjs';
-import { ApiResponse } from 'src/types/response.class';
 
 @Injectable()
 export class ResponseInterceptor implements NestInterceptor {

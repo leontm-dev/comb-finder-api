@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
+import { EventsService } from '#src/events/services/events/events.service.js';
+import { EventProposal } from '#src/proposals/schemas/proposal.schema.js';
 import type { Model, Types } from 'mongoose';
-import { EventsService } from 'src/events/services/events/events.service';
-import { EventProposal } from 'src/proposals/schemas/proposal.schema';
 
 @Injectable()
 export class ProposalsService {

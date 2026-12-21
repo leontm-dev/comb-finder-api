@@ -1,4 +1,6 @@
-import { ResponseInterceptor } from './response.interceptor';
+import { describe, expect, it } from 'vitest';
+
+import { ResponseInterceptor } from './response.interceptor.js';
 
 describe('ResponseInterceptor', () => {
   it('should be defined', () => {

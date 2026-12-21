@@ -5,12 +5,12 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { ScheduleModule } from '@nestjs/schedule';
 import { ThrottlerModule } from '@nestjs/throttler';
 
-import { EventsModule } from './events/events.module';
-import { ExceptionsFilter } from './filters/exception/exception.filter';
-import { FinderModule } from './finder/finder.module';
-import { ResponseInterceptor } from './interceptors/response/response.interceptor';
-import { MapsModule } from './maps/maps.module';
-import { ProposalsModule } from './proposals/proposals.module';
+import { EventsModule } from './events/events.module.js';
+import { ExceptionsFilter } from './filters/exception/exception.filter.js';
+import { FinderModule } from './finder/finder.module.js';
+import { ResponseInterceptor } from './interceptors/response/response.interceptor.js';
+import { MapsModule } from './maps/maps.module.js';
+import { ProposalsModule } from './proposals/proposals.module.js';
 
 @Module({
   imports: [

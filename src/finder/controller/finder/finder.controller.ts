@@ -11,12 +11,12 @@ import {
   ApiSecurity,
   ApiTags,
 } from '@nestjs/swagger';
-import type { Request } from 'express';
 import {
   CompResult,
   FinderService,
   Trending,
-} from 'src/finder/services/finder/finder.service';
+} from '#src/finder/services/finder/finder.service.js';
+import type { Request } from 'express';
 
 @ApiTags('Finder')
 @ApiSecurity('basic-rate-limits')

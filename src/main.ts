@@ -1,6 +1,7 @@
-import { Logger } from '@nestjs/common';
+import { Logger, VersioningType } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
+import { NodeAdapter } from '@nestjs/platform-node';
 import {
   DocumentBuilder,
   SwaggerModule,
@@ -8,29 +9,27 @@ import {
 import { apiReference } from '@scalar/nestjs-api-reference';
 import compression from 'compression';
 
-import { AppModule } from './app.module';
+import { AppModule } from './app.module.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, {
-    logger: [
-      'debug',
-      'log',
-      'error',
-      'error',
-      'warn',
-      'fatal',
-    ],
-    cors: {
-      origin: '*',
-      methods: ['GET', 'PATCH'],
-    },
+  const app = await NestFactory.create(
+    AppModule,
+    new NodeAdapter(),
+  );
+  app.enableCors({
+    origin: '*',
+    methods: ['GET', 'POST', 'PATCH'],
   });
+  app.enableVersioning({
+    type: VersioningType.URI,
+    defaultVersion: '1',
+  });
+  app.use(compression());
   const configService = app.get(ConfigService);
   const logger = new Logger('Bootstrap');
 
   const testVar = configService.get('DATABASE_URL');
   logger.log(`Test Environment Variable: ${testVar}`);
-  app.use(compression());
   const documentConfig = new DocumentBuilder()
     .setTitle('comp-finder API')
     .setDescription(

@@ -1,12 +1,12 @@
 import {
-  ArgumentsHost,
   Catch,
-  ExceptionFilter,
   HttpException,
   Logger,
+  type ArgumentsHost,
+  type ExceptionFilter,
 } from '@nestjs/common';
+import { ApiResponse } from '#src/types/response.class.js';
 import type { Response } from 'express';
-import { ApiResponse } from 'src/types/response.class';
 
 @Catch()
 export class ExceptionsFilter<

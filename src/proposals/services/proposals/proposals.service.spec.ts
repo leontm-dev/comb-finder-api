@@ -1,11 +1,12 @@
-import { createMock } from '@golevelup/ts-jest';
+import { createMock } from '@golevelup/ts-vitest';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, type TestingModule } from '@nestjs/testing';
+import { EventsService } from '#src/events/services/events/events.service.js';
+import { EventProposal } from '#src/proposals/schemas/proposal.schema.js';
 import type { Model } from 'mongoose';
-import { EventsService } from 'src/events/services/events/events.service';
-import { EventProposal } from 'src/proposals/schemas/proposal.schema';
+import { beforeEach, describe, expect, it } from 'vitest';
 
-import { ProposalsService } from './proposals.service';
+import { ProposalsService } from './proposals.service.js';
 
 describe('ProposalsService', () => {
   let service: ProposalsService;

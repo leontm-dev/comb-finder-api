@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 
-import { EventsService } from '../events/events.service';
+import { EventsService } from '../events/events.service.js';
 
 type VlrEventSegment = {
   id: string;

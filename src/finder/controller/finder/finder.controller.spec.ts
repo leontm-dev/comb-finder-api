@@ -1,8 +1,9 @@
-import { createMock } from '@golevelup/ts-jest';
+import { createMock } from '@golevelup/ts-vitest';
 import { Test, type TestingModule } from '@nestjs/testing';
-import { FinderService } from 'src/finder/services/finder/finder.service';
+import { FinderService } from '#src/finder/services/finder/finder.service.js';
+import { beforeEach, describe, expect, it } from 'vitest';
 
-import { FinderController } from './finder.controller';
+import { FinderController } from './finder.controller.js';
 
 describe('FinderController', () => {
   let controller: FinderController;

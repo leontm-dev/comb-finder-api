@@ -1,10 +1,11 @@
-import { createMock } from '@golevelup/ts-jest';
+import { createMock } from '@golevelup/ts-vitest';
 import { getModelToken } from '@nestjs/mongoose';
 import { Test, type TestingModule } from '@nestjs/testing';
+import { VlrMap } from '#src/maps/schemas/map.schema.js';
 import type { Model } from 'mongoose';
-import { VlrMap } from 'src/maps/schemas/map.schema';
+import { beforeEach, describe, expect, it } from 'vitest';
 
-import { MapsService } from './maps.service';
+import { MapsService } from './maps.service.js';
 
 describe('MapsService', () => {
   let service: MapsService;

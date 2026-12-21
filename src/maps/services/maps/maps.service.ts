@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
+import { VlrMap } from '#src/maps/schemas/map.schema.js';
+import type { TMaps } from '#src/types/maps.types.js';
 import type { _QueryFilter, Model, Types } from 'mongoose';
-import { VlrMap } from 'src/maps/schemas/map.schema';
-import type { TMaps } from 'src/types/maps.types';
 
 type Filters = {
   winningState?: 'won' | 'lost';

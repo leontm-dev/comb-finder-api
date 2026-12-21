@@ -1,8 +1,9 @@
-import { createMock } from '@golevelup/ts-jest';
+import { createMock } from '@golevelup/ts-vitest';
 import { Test, type TestingModule } from '@nestjs/testing';
-import { UpdaterService } from 'src/events/services/updater/updater.service';
+import { UpdaterService } from '#src/events/services/updater/updater.service.js';
+import { beforeEach, describe, expect, it } from 'vitest';
 
-import { UpdaterController } from './updater.controller';
+import { UpdaterController } from './updater.controller.js';
 
 describe('UpdaterController', () => {
   let controller: UpdaterController;
