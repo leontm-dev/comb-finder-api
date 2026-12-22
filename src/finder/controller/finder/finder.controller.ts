@@ -98,7 +98,7 @@ export class FinderController {
         'You forgot to provide the map query parameter.',
       );
 
-    return await this.finderService.findComb(
+    return await this.finderService.findCompResult(
       typeof eventIds !== 'string' ? [] : eventIds.split(','),
       agents.split(','),
       map,
