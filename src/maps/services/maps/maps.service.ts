@@ -44,6 +44,10 @@ export class MapsService {
     });
   }
 
+  async getManyByVlrIds(vlrIds: string[]) {
+    return await this.mapModel.find({ vlrId: { $in: vlrIds } }).exec();
+  }
+
   async getManyWithFilters(
     filters: Filters = {
       patch: undefined,
