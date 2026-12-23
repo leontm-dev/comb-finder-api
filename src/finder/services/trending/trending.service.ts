@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import type { EventsService } from '#src/events/services/events/events.service.js';
-import type { MapsService } from '#src/maps/services/maps/maps.service.js';
+import { EventsService } from '#src/events/services/events/events.service.js';
+import { MapsService } from '#src/maps/services/maps/maps.service.js';
 
 @Injectable()
 export class TrendingService {
