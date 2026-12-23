@@ -1,9 +1,8 @@
-import { Logger, VersioningType } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
+import { VersioningType } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
-import { NodeAdapter } from '@nestjs/platform-node';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { apiReference } from '@scalar/nestjs-api-reference';
+import { NodeAdapter } from '@nestjs/platform-node';
 import compression from 'compression';
 
 import { AppModule } from './app.module.js';
@@ -19,11 +18,6 @@ async function bootstrap() {
     defaultVersion: '1',
   });
   app.use(compression());
-  const configService = app.get(ConfigService);
-  const logger = new Logger('Bootstrap');
-
-  const testVar = configService.get('DATABASE_URL');
-  logger.log(`Test Environment Variable: ${testVar}`);
   const documentConfig = new DocumentBuilder()
     .setTitle('comp-finder API')
     .setDescription(
