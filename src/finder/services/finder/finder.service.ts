@@ -322,7 +322,7 @@ export class FinderService {
       resultsEntry.entries.push(entry);
       if (entry.patch && !resultsEntry.patches.includes(entry.patch))
         resultsEntry.patches.push(entry.patch);
-      if (!resultsEntry.teams.includes(entry.team))
+      if (!resultsEntry.teams.find((team) => team.name === entry.team.name))
         resultsEntry.teams.push(entry.team);
 
       results[entry.agents.sort().join(',')] = resultsEntry;
