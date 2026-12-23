@@ -192,7 +192,7 @@ export class FinderService {
   async findCompResult(
     eventIds: string[],
     agents: string[],
-    map: string,
+    map?: string,
     winningState?: 'won' | 'lost',
     needsToHaveVod?: boolean,
     patch?: number,
