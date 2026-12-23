@@ -62,6 +62,14 @@ export class MapsService {
     });
   }
 
+  async getManyWithPatchBoundaries(lowestPatch: number, highestPatch: number) {
+    return await this.mapModel
+      .find({
+        patch: { $gte: lowestPatch, $lte: highestPatch },
+      })
+      .exec();
+  }
+
   async getManyByVlrIds(vlrIds: string[]) {
     return await this.mapModel.find({ vlrId: { $in: vlrIds } }).exec();
   }
