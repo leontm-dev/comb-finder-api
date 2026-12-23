@@ -12,7 +12,7 @@ WORKDIR /usr/src/app
 
 COPY --chown=node:node package*.json ./
 
-RUN yarn
+RUN pnpm
 
 COPY --chown=node:node . .
 
@@ -32,11 +32,11 @@ COPY --chown=node:node --from=development /usr/src/app/node_modules ./node_modul
 
 COPY --chown=node:node . .
 
-RUN yarn run build
+RUN pnpm run build
 
 ENV NODE_ENV=production
 
-RUN yarn
+RUN pnpm
 
 USER node
 
