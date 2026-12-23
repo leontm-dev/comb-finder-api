@@ -37,4 +37,46 @@ describe('MapsService', () => {
       team: /^Team\.\*Name$/i,
     });
   });
+
+  it('escapes agent filters and keeps false and zero-valued filters', async () => {
+    const mapModel = service['mapModel'];
+
+    await service.getManyWithFilters({
+      hasVod: false,
+      patch: 0,
+      patchBehavior: 'above',
+      agents: ['Jett.*'],
+    });
+
+    expect(mapModel.find).toHaveBeenCalledWith({
+      vodUrl: null,
+      patch: { $gte: 0 },
+      agents: { $all: ['jett.*'] },
+    });
+  });
+
+  it('normalizes agent names before creating a map', async () => {
+    const mapModel = service['mapModel'];
+
+    await service.create({ agents: ['Jett', 'FADE'] });
+
+    expect(mapModel.create).toHaveBeenCalledWith({ agents: ['jett', 'fade'] });
+  });
+
+  it('normalizes stored agent arrays with a guarded update pipeline', async () => {
+    const mapModel = service['mapModel'];
+
+    await service.normalizeAgents();
+
+    expect(mapModel.updateMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        agents: { $type: 'array' },
+        $expr: expect.objectContaining({ $ne: expect.any(Array) }),
+      }),
+      expect.arrayContaining([
+        expect.objectContaining({ $set: expect.any(Object) }),
+      ]),
+      { updatePipeline: true },
+    );
+  });
 });

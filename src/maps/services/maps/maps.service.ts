@@ -2,7 +2,7 @@ import { VlrMap } from '#src/maps/schemas/map.schema.js';
 import type { TMaps } from '#src/types/maps.types.js';
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import type { _QueryFilter, Model, Types } from 'mongoose';
+import type { QueryFilter, Model } from 'mongoose';
 
 type Filters = {
   winningState?: 'won' | 'lost';
@@ -13,6 +13,15 @@ type Filters = {
   agents?: string[];
   map?: string;
 };
+
+const escapeRegex = (value: string) =>
+  value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+const normalizeMapAgents = (map: Partial<VlrMap>): Partial<VlrMap> =>
+  map.agents
+    ? { ...map, agents: map.agents.map((agent) => agent.toLowerCase()) }
+    : map;
+
 @Injectable()
 export class MapsService {
   constructor(
@@ -29,7 +38,7 @@ export class MapsService {
   }
 
   async getManyByTeamName(teamName: string) {
-    const escapedTeamName = teamName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const escapedTeamName = escapeRegex(teamName);
     return await this.mapModel
       .find({
         team: new RegExp(`^${escapedTeamName}$`, 'i'),
@@ -65,27 +74,14 @@ export class MapsService {
       hasVod: undefined,
     },
   ) {
-    const queryObj: _QueryFilter<{
-      won: boolean;
-      _id: Types.ObjectId;
-      createdAt: Date;
-      updatedAt: Date;
-      vlrId: string;
-      customId: string;
-      name: NonNullable<TMaps>;
-      agents: string[];
-      team: string;
-      teamLogoUrl: string;
-      vodUrl: string;
-      patch: number;
-      eventId: string;
-    }> = {};
+    const queryObj: QueryFilter<VlrMap> = {};
     if (filters.winningState) queryObj.won = filters.winningState === 'won';
 
-    if (filters.hasVod)
-      queryObj.vodUrl = filters.hasVod ? { $not: { $eq: null } } : null;
+    if (filters.hasVod !== undefined) {
+      queryObj.vodUrl = filters.hasVod ? { $ne: null } : null;
+    }
 
-    if (filters.patch && filters.patchBehavior) {
+    if (filters.patch !== undefined && filters.patchBehavior) {
       switch (filters.patchBehavior) {
         case 'above':
           queryObj.patch = { $gte: filters.patch };
@@ -105,10 +101,7 @@ export class MapsService {
 
     if (filters.agents) {
       queryObj.agents = {
-        $all: filters.agents.map(
-          (agent) =>
-            new RegExp(`^${decodeURIComponent(agent.toLowerCase())}$`, 'i'),
-        ),
+        $all: filters.agents.map((agent) => agent.toLowerCase()),
       };
     }
 
@@ -116,21 +109,54 @@ export class MapsService {
       queryObj.name = filters.map.toString().toLowerCase() as TMaps;
     }
 
-    return await this.mapModel.find(queryObj).exec();
+    return await this.mapModel.find(queryObj).lean().exec();
+  }
+
+  async normalizeAgents() {
+    const normalizedAgents = {
+      $map: {
+        input: '$agents',
+        as: 'agent',
+        in: {
+          $cond: [
+            { $eq: [{ $type: '$$agent' }, 'string'] },
+            { $toLower: '$$agent' },
+            '$$agent',
+          ],
+        },
+      },
+    };
+
+    const result = await this.mapModel
+      .updateMany(
+        {
+          agents: { $type: 'array' },
+          $expr: { $ne: ['$agents', normalizedAgents] },
+        },
+        [{ $set: { agents: normalizedAgents } }],
+        { updatePipeline: true },
+      )
+      .exec();
+
+    return {
+      matchedCount: result.matchedCount,
+      modifiedCount: result.modifiedCount,
+    };
   }
 
   async create(map: Partial<VlrMap>) {
-    return await this.mapModel.create(map);
+    return await this.mapModel.create(normalizeMapAgents(map));
   }
 
   async createBulk(maps: Partial<VlrMap>[]) {
-    const customIds = maps
+    const normalizedMaps = maps.map(normalizeMapAgents);
+    const customIds = normalizedMaps
       .map((map) => map.customId)
       .filter((map) => !!map) as string[];
     const checkedMaps = await this.mapModel.find({
       customId: { $in: customIds },
     });
-    const newMaps = maps.filter(
+    const newMaps = normalizedMaps.filter(
       (map) => !checkedMaps.find((cm) => cm.customId === map.customId),
     );
     if (newMaps.length === 0) return [];
