@@ -40,7 +40,7 @@ RUN pnpm run build
 
 ENV NODE_ENV=production
 
-RUN pnpm
+RUN pnpm install --prod --frozen-lockfile
 
 USER node
 
