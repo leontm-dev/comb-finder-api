@@ -92,16 +92,11 @@ export class FinderController {
         'QueryError',
         'You forgot to provide the agents query parameter.',
       );
-    if (!map || typeof map !== 'string')
-      throw new BadRequestException(
-        'QueryError',
-        'You forgot to provide the map query parameter.',
-      );
 
     return await this.finderService.findCompResult(
       typeof eventIds !== 'string' ? [] : eventIds.split(','),
       agents.split(','),
-      map,
+      map ? map.toString() : undefined,
       winningState
         ? typeof winningState === 'string'
           ? winningState === 'won'
