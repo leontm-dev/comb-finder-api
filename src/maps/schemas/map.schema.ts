@@ -50,3 +50,4 @@ export class VlrMap {
 }
 
 export const VlrMapSchema = SchemaFactory.createForClass(VlrMap);
+VlrMapSchema.index({ agents: 1 });
