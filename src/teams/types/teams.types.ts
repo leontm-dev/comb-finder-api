@@ -1,5 +1,5 @@
-import type { VlrEvent } from 'src/events/schemas/event.schema';
-import type { VlrMap } from 'src/maps/schemas/map.schema';
+import type { VlrEvent } from '#src/events/schemas/event.schema.js';
+import type { VlrMap } from '#src/maps/schemas/map.schema.js';
 
 export type VlrTeam = {
   name: string;

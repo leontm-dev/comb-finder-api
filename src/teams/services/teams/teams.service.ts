@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { EventsService } from 'src/events/services/events/events.service';
-import { MapsService } from 'src/maps/services/maps/maps.service';
-import type { VlrTeam } from 'src/teams/types/teams.types';
+import { EventsService } from '#src/events/services/events/events.service.js';
+import { MapsService } from '#src/maps/services/maps/maps.service.js';
+import type { VlrTeam } from '#src/teams/types/teams.types.js';
 
 @Injectable()
 export class TeamsService {
@@ -23,9 +23,5 @@ export class TeamsService {
     }
 
     return Array.from(teams.values());
-  }
-
-  async findTeamData(teamName: string) {
-    const maps = await this.mapsService.getMany;
   }
 }
