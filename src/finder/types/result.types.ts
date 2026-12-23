@@ -21,7 +21,7 @@ export type ResultEntry = {
   } | null;
 };
 type CompResult = {
-  agents: string;
+  agents: string[];
   teams: { iconUrl: string; name: string }[];
   patches: number[];
   wins: number;
