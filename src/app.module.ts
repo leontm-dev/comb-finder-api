@@ -7,11 +7,11 @@ import { ThrottlerModule } from '@nestjs/throttler';
 
 import { EventsModule } from './events/events.module.js';
 import { ExceptionsFilter } from './filters/exception/exception.filter.js';
-import { FinderModule } from './finder/finder.module.js';
 import { ResponseInterceptor } from './interceptors/response/response.interceptor.js';
 import { MapsModule } from './maps/maps.module.js';
 import { ProposalsModule } from './proposals/proposals.module.js';
 import { TeamsModule } from './teams/teams.module.js';
+import { DiscoverModule } from './discover/discover.module.js';
 
 @Module({
   imports: [
@@ -24,7 +24,6 @@ import { TeamsModule } from './teams/teams.module.js';
     MongooseModule.forRoot(process.env.DATABASE_URL!),
     EventsModule,
     ProposalsModule,
-    FinderModule,
     MapsModule,
     ThrottlerModule.forRoot({
       throttlers: [
@@ -35,6 +34,7 @@ import { TeamsModule } from './teams/teams.module.js';
       ],
     }),
     TeamsModule,
+    DiscoverModule,
   ],
   controllers: [],
   providers: [
