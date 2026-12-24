@@ -1,0 +1,125 @@
+import { BadRequestException, Controller, Get, Req } from '@nestjs/common';
+import { FindService } from '../../services/find/find.service.js';
+import { ApiOkResponse, ApiOperation, ApiQuery } from '@nestjs/swagger';
+import { CompResult } from '#src/finder/services/finder/finder.service.js';
+import type { Request } from 'express';
+
+@Controller('discover/find')
+export class FindController {
+  constructor(private readonly findService: FindService) {}
+
+  @Get('')
+  @ApiOperation({
+    description: 'Find comps with filters',
+    operationId: 'find-comps',
+  })
+  @ApiQuery({
+    name: 'agents',
+    description:
+      'Agents that should included in the composition you are looking for. The array should be handle as followed: [].join(",")',
+    type: [String],
+    required: true,
+    example: 'jett,fade,raze',
+    minItems: 1,
+    maxItems: 2,
+  })
+  @ApiQuery({
+    name: 'eventIds',
+    description:
+      'Select from some specific events by their id on vlr. List should be modified as follows: [].join(",")',
+    type: [String],
+    required: false,
+    example: '1,2,121',
+  })
+  @ApiQuery({
+    name: 'map',
+    description: 'Lowercase map name',
+    required: false,
+    type: String,
+    example: 'summit',
+  })
+  @ApiQuery({
+    name: 'winningState',
+    description: 'Define a specific outcome that the result should have',
+    required: false,
+    enum: ['won', 'lost'],
+    example: 'won',
+  })
+  @ApiQuery({
+    name: 'needsToHaveVod',
+    required: false,
+    type: Boolean,
+    example: 'true',
+  })
+  @ApiQuery({
+    name: 'patch',
+    type: Number,
+    example: 13.1,
+    required: false,
+  })
+  @ApiQuery({
+    name: 'patchBehavior',
+    description: 'How should patches be handled?',
+    required: false,
+    example: 'above',
+    enum: ['above', 'on', 'below'],
+  })
+  @ApiOkResponse({ type: CompResult })
+  async findComp(@Req() req: Request) {
+    const {
+      eventIds,
+      agents,
+      map,
+      winningState,
+      needsToHaveVod,
+      patch,
+      patchBehavior,
+    } = req.query;
+
+    if (!agents || typeof agents !== 'string')
+      throw new BadRequestException(
+        'QueryError',
+        'You forgot to provide the agents query parameter.',
+      );
+
+    return await this.findService.findCompResult(
+      typeof eventIds !== 'string' ? [] : eventIds.split(','),
+      agents.split(','),
+      map ? map.toString() : undefined,
+      winningState
+        ? typeof winningState === 'string'
+          ? winningState === 'won'
+            ? 'won'
+            : winningState === 'lost'
+              ? 'lost'
+              : undefined
+          : undefined
+        : undefined,
+      needsToHaveVod
+        ? typeof needsToHaveVod === 'string'
+          ? needsToHaveVod === 'true'
+            ? true
+            : undefined
+          : undefined
+        : undefined,
+      patch
+        ? typeof patch === 'string'
+          ? !isNaN(parseFloat(patch))
+            ? parseFloat(patch)
+            : undefined
+          : undefined
+        : undefined,
+      patchBehavior
+        ? typeof patchBehavior === 'string'
+          ? patchBehavior === 'above'
+            ? 'above'
+            : patchBehavior === 'on'
+              ? 'on'
+              : patchBehavior === 'below'
+                ? 'below'
+                : undefined
+          : undefined
+        : undefined,
+    );
+  }
+}
