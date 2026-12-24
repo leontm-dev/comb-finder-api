@@ -33,6 +33,10 @@ export class MapsService {
     return await this.mapModel.find().exec();
   }
 
+  async getManyByMap(map: TMaps) {
+    return await this.mapModel.find({ name: map }).exec();
+  }
+
   async getManyByEventIds(eventIds: string[]) {
     return await this.mapModel.find({ eventId: { $in: eventIds } }).exec();
   }
