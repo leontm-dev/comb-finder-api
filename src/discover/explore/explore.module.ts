@@ -4,6 +4,6 @@ import { ExploreController } from './controller/explore/explore.controller.js';
 
 @Module({
   providers: [ExploreService],
-  controllers: [ExploreController]
+  controllers: [ExploreController],
 })
 export class ExploreModule {}
