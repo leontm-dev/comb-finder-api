@@ -34,7 +34,7 @@ export class DiscoverService {
         patchEntry.push({
           agents: map.agents.sort(),
           entries: [map],
-          teams: [{ iconUrl: map.teamLogoUrl, name: map.name }],
+          teams: [{ iconUrl: map.teamLogoUrl, name: map.team }],
           wins: map.won ? 1 : 0,
         });
       } else {
