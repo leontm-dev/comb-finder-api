@@ -152,14 +152,14 @@ export class UpdaterService {
                 won: response.data.segments[0].teams[0].is_winner,
                 vodUrl: response.data.segments[0].vods[index + 1]?.url || null,
                 patch: isNaN(
-                  parseInt(
+                  parseFloat(
                     String(
                       response.data.segments[0].date.split('Patch')[1],
                     ).trim(),
                   ),
                 )
                   ? null
-                  : parseInt(
+                  : parseFloat(
                       String(
                         response.data.segments[0].date.split('Patch')[1],
                       ).trim(),
@@ -178,14 +178,14 @@ export class UpdaterService {
                 won: response.data.segments[0].teams[1].is_winner,
                 vodUrl: response.data.segments[0].vods[index + 1]?.url || null,
                 patch: isNaN(
-                  parseInt(
+                  parseFloat(
                     String(
                       response.data.segments[0].date.split('Patch')[1],
                     ).trim(),
                   ),
                 )
                   ? null
-                  : parseInt(
+                  : parseFloat(
                       String(
                         response.data.segments[0].date.split('Patch')[1],
                       ).trim(),
@@ -343,14 +343,14 @@ export class UpdaterService {
                 won: response.data.segments[0].teams[0].is_winner,
                 vodUrl: response.data.segments[0].vods[index + 1]?.url || null,
                 patch: isNaN(
-                  parseInt(
+                  parseFloat(
                     String(
                       response.data.segments[0].date.split('Patch')[1],
                     ).trim(),
                   ),
                 )
                   ? null
-                  : parseInt(
+                  : parseFloat(
                       String(
                         response.data.segments[0].date.split('Patch')[1],
                       ).trim(),
@@ -369,14 +369,14 @@ export class UpdaterService {
                 won: response.data.segments[0].teams[1].is_winner,
                 vodUrl: response.data.segments[0].vods[index + 1]?.url || null,
                 patch: isNaN(
-                  parseInt(
+                  parseFloat(
                     String(
                       response.data.segments[0].date.split('Patch')[1],
                     ).trim(),
                   ),
                 )
                   ? null
-                  : parseInt(
+                  : parseFloat(
                       String(
                         response.data.segments[0].date.split('Patch')[1],
                       ).trim(),
@@ -527,14 +527,14 @@ export class UpdaterService {
               won: response.data.segments[0].teams[0].is_winner,
               vodUrl: response.data.segments[0].vods[index + 1]?.url || null,
               patch: isNaN(
-                parseInt(
+                parseFloat(
                   String(
                     response.data.segments[0].date.split('Patch')[1],
                   ).trim(),
                 ),
               )
                 ? null
-                : parseInt(
+                : parseFloat(
                     String(
                       response.data.segments[0].date.split('Patch')[1],
                     ).trim(),
@@ -553,14 +553,14 @@ export class UpdaterService {
               won: response.data.segments[0].teams[1].is_winner,
               vodUrl: response.data.segments[0].vods[index + 1]?.url || null,
               patch: isNaN(
-                parseInt(
+                parseFloat(
                   String(
                     response.data.segments[0].date.split('Patch')[1],
                   ).trim(),
                 ),
               )
                 ? null
-                : parseInt(
+                : parseFloat(
                     String(
                       response.data.segments[0].date.split('Patch')[1],
                     ).trim(),
