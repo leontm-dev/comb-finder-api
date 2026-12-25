@@ -1,7 +1,7 @@
 import { createMock } from '@golevelup/ts-vitest';
 import { Test, type TestingModule } from '@nestjs/testing';
-import { FinderService } from '#src/finder/services/finder/finder.service.js';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { FindService } from '../../services/find/find.service.js';
 
 import { FindController } from './find.controller.js';
 
@@ -13,8 +13,8 @@ describe('FindController', () => {
       controllers: [FindController],
       providers: [
         {
-          provide: FinderService,
-          useValue: createMock<FinderService>(),
+          provide: FindService,
+          useValue: createMock<FindService>(),
         },
       ],
     }).compile();

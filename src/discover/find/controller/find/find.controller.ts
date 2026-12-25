@@ -1,7 +1,6 @@
 import { BadRequestException, Controller, Get, Req } from '@nestjs/common';
 import { FindService } from '../../services/find/find.service.js';
-import { ApiOkResponse, ApiOperation, ApiQuery } from '@nestjs/swagger';
-import { CompResult } from '#src/finder/services/finder/finder.service.js';
+import { ApiOperation, ApiQuery } from '@nestjs/swagger';
 import type { Request } from 'express';
 
 @Controller('discover/find')
@@ -64,7 +63,6 @@ export class FindController {
     example: 'above',
     enum: ['above', 'on', 'below'],
   })
-  @ApiOkResponse({ type: CompResult })
   async findComp(@Req() req: Request) {
     const {
       eventIds,
